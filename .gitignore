@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sua presença é o presente ✨</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      overflow: hidden;
+      font-family: 'Poppins', cursive;
+    }
+
+    h1 {
+      color: gold;
+      font-size: 2.5em;
+      text-align: center;
+      text-shadow: 0 0 10px gold, 0 0 20px #ffecb3, 0 0 40px #ffd700;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 5px gold, 0 0 10px #ffecb3, 0 0 20px #ffd700;
+      }
+      to {
+        text-shadow: 0 0 20px gold, 0 0 40px #ffecb3, 0 0 60px #ffd700;
+      }
+    }
+
+    /* Partículas douradas */
+    .sparkle {
+      position: absolute;
+      background: radial-gradient(circle, #ffd700 0%, rgba(255,215,0,0) 70%);
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: sparkle-fall 6s linear infinite;
+    }
+
+    @keyframes sparkle-fall {
+      from {
+        transform: translateY(-10vh) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(110vh) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Sua presença é o presente 🎁</h1>
+
+  <script>
+    // Criar partículas douradas aleatórias
+    const numSparkles = 80;
+    for (let i = 0; i < numSparkles; i++) {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.width = `${Math.random() * 8 + 3}px`;
+      sparkle.style.height = sparkle.style.width;
+      sparkle.style.left = `${Math.random() * 100}vw`;
+      sparkle.style.animationDelay = `${Math.random() * 6}s`;
+      sparkle.style.animationDuration = `${Math.random() * 3 + 4}s`;
+      document.body.appendChild(sparkle);
+    }
+  </script>
+</body>
+</html>
